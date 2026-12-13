@@ -1,6 +1,4 @@
 #pragma once
-#include "Devices/SHT31/Temperature.h"
-#include "Devices/SHT31/Humidity.h"
 
 class MessageExchanger
 {
@@ -8,6 +6,12 @@ class MessageExchanger
     friend class CommandExecuter;
     friend class SendData;
     friend class AutoSender;
+    friend class IAMESP32;
+
+    class SendData {
+        public:
+        static void sendPack(uint8_t* pack, int size);
+    };
     
 public:
     static void checkMessage();
