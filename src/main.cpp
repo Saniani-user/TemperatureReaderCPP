@@ -37,6 +37,6 @@ void loop() {
   MessageExchanger::checkInputMessage();
   Temperature::readDataSHT31();
   Humidity::readDataSHT31();
-  MessageExchanger::checkMessage();
+  MessageExchanger::checkAutoMessage();
   delay(1000);
 }

@@ -12,9 +12,16 @@ class MessageExchanger
         public:
         static void sendPack(uint8_t* pack, int size);
     };
+
+    class AutoSender{
+        public:
+        static void sendData(float t, float h);
+        private:
+        static void makePack(uint8_t *pack, float t, float h);
+    };
     
 public:
-    static void checkMessage();
+    static void checkAutoMessage();
     static void checkInputMessage();
     
 

@@ -45,32 +45,30 @@ uint8_t MessageExchanger::shiftCrc(uint8_t crc)
     return crc;
 }
 
-class AutoSender {
-    public:
-    static void sendData(float t, float h){
-        uint8_t pack [12];
-        makePack(pack, t, h);
-        Serial.write(pack, 12);
-
-    }
-    static void makePack(uint8_t *pack, float t, float h){
-        //1 + 1 + 1 + 4 + 4 + 1
-        pack[0] = 0x40;
-        pack[1] = 0x50;
-        pack[2] = MessageExchanger::Command::AUTOSEND_DATA;
-        memcpy(&pack[3], &t, sizeof(float));
-        memcpy(&pack[7], &h, sizeof(float));
-        uint8_t crc = MessageExchanger::getCrc(pack, 3, 11, MessageExchanger::Command::AUTOSEND_DATA);
-        pack[11] = crc;
-    }
-};
+void MessageExchanger::AutoSender::sendData(float t, float h)
+{
+    uint8_t pack[12];
+    makePack(pack, t, h);
+    Serial.write(pack, 12);
+}
+void MessageExchanger::AutoSender::makePack(uint8_t *pack, float t, float h)
+{
+    // 1 + 1 + 1 + 4 + 4 + 1
+    pack[0] = 0x40;
+    pack[1] = 0x50;
+    pack[2] = MessageExchanger::Command::AUTOSEND_DATA;
+    memcpy(&pack[3], &t, sizeof(float));
+    memcpy(&pack[7], &h, sizeof(float));
+    uint8_t crc = MessageExchanger::getCrc(pack, 3, 11, MessageExchanger::Command::AUTOSEND_DATA);
+    pack[11] = crc;
+}
 
 void MessageExchanger::checkInputMessage()
 {
     InputCommand::checkInputAvailable();
 }
 
-void MessageExchanger::checkMessage()
+void MessageExchanger::checkAutoMessage()
 {
     printCounter++;
     if (printCounter == MAX_PRINT_COUNT)

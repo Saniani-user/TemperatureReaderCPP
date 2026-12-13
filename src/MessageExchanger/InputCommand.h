@@ -1,6 +1,6 @@
 #pragma once
 class InputCommand{
-    friend class MessageExchanger;
+    friend class MessageExchanger;    
 
     private:
     static void checkInputAvailable();
