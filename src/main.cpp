@@ -5,7 +5,7 @@
 #include "Devices/SHT31/SHT31.h"
 #include "Devices/SHT31/Temperature.h"
 #include "Devices/SHT31/Humidity.h"
-#include "SenderMSG.h"
+#include "MessageExchanger/MessageExchanger.h"
 #include "Devices/TFT_ST7789/TFT.h"
 
 int printCounter = 0;
@@ -34,9 +34,9 @@ void checkInputMessage(){
 }
 
 void loop() {
-  checkInputMessage();
+  MessageExchanger::checkInputMessage();
   Temperature::readDataSHT31();
   Humidity::readDataSHT31();
-  SenderMSG::checkMessage();
+  MessageExchanger::checkMessage();
   delay(1000);
 }

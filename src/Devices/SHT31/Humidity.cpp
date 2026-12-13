@@ -57,6 +57,6 @@ float Humidity::getAverageHumidity(float h, int counter)
     }
     else
     {
-        return - 1000.0f;
+        return 1000.0f;
     }
 }

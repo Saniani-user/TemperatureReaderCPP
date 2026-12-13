@@ -54,7 +54,7 @@ float Temperature::getAverageTemp(int naCounter, float temperature)
     int n = HISTORY_SIZE - naCounter;
     if (n == 0)
     {
-        return -1000.0f;
+        return 1000.0f;
     }
     else
     {
