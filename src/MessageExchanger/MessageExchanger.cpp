@@ -8,20 +8,24 @@
 size_t MessageExchanger::printCounter = 0;
 const size_t MessageExchanger::MAX_PRINT_COUNT = 5;
 
+#pragma region SendData
 void MessageExchanger::SendData::sendPack(uint8_t *pack, int size)
 {
     Serial.write(pack, size);
 }
+#pragma endregion
 
+#pragma region MessageExchanger
 uint8_t MessageExchanger::getCrc(const uint8_t *data, int offset, int size, uint8_t command)
 {
     uint8_t crc = 0x00;
     crc ^= command;
     crc = shiftCrc(crc);
-    if(data == nullptr){
+    if (data == nullptr)
+    {
         return crc;
     }
-    for (int i = offset; i< size; i ++)
+    for (int i = offset; i < size; i++)
     {
         crc ^= data[i];
         crc = shiftCrc(crc);
@@ -43,24 +47,6 @@ uint8_t MessageExchanger::shiftCrc(uint8_t crc)
         }
     }
     return crc;
-}
-
-void MessageExchanger::AutoSender::sendData(float t, float h)
-{
-    uint8_t pack[12];
-    makePack(pack, t, h);
-    Serial.write(pack, 12);
-}
-void MessageExchanger::AutoSender::makePack(uint8_t *pack, float t, float h)
-{
-    // 1 + 1 + 1 + 4 + 4 + 1
-    pack[0] = 0x40;
-    pack[1] = 0x50;
-    pack[2] = MessageExchanger::Command::AUTOSEND_DATA;
-    memcpy(&pack[3], &t, sizeof(float));
-    memcpy(&pack[7], &h, sizeof(float));
-    uint8_t crc = MessageExchanger::getCrc(pack, 3, 11, MessageExchanger::Command::AUTOSEND_DATA);
-    pack[11] = crc;
 }
 
 void MessageExchanger::checkInputMessage()
@@ -85,6 +71,28 @@ void MessageExchanger::checkAutoMessage()
         printCounter = printCounter % MAX_PRINT_COUNT;
     }
 }
+#pragma endregion
+
+
+#pragma region AutoSender
+void MessageExchanger::AutoSender::sendData(float t, float h)
+{
+    uint8_t pack[12];
+    makePack(pack, t, h);
+    Serial.write(pack, 12);
+}
+void MessageExchanger::AutoSender::makePack(uint8_t *pack, float t, float h)
+{
+    // 1 + 1 + 1 + 4 + 4 + 1
+    pack[0] = 0x40;
+    pack[1] = 0x50;
+    pack[2] = MessageExchanger::Command::AUTOSEND_DATA;
+    memcpy(&pack[3], &t, sizeof(float));
+    memcpy(&pack[7], &h, sizeof(float));
+    uint8_t crc = MessageExchanger::getCrc(pack, 3, 11, MessageExchanger::Command::AUTOSEND_DATA);
+    pack[11] = crc;
+}
+#pragma endregion
 
 // void SenderMSG::makeAndSendMessage()
 // {
